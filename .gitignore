@@ -1,0 +1,19 @@
+# Data pack & raw sensor data (never commit)
+ridgeline_data_pack*
+*.zip
+data/
+gps/
+stations.csv
+maintenance_log.md
+*.nmea
+Aeron-AI-Research-Engineer-Intern-AssignmentNew.pdf
+
+# Python / environment artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store

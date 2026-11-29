@@ -1,6 +1,6 @@
 Gaurish Bangera
 nnm23cs078@nmamit.in
-Video: [LINK_TBD]
+Video: https://drive.google.com/drive/folders/1rdGrCr5cZkMsZTfHs1QbmAmVTzXtYE84?usp=drive_link
 Run: python3 check_network.py <pack_folder>
 
 # Ridgeline Weather Network Quality Checker

@@ -1,0 +1,18 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S01,wind_kmh,2025-03-01 00:00,2025-04-11 23:50,High-elevation ridge winds,keep,Station sits at 2913 m (+1280 m above network median); 31 intervals >=45 km/h (peak 60.4 km/h) reflect real mountain ridge exposure.
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,Uncalibrated barometer step offset,correct,Pressure residual vs. centered peers shifted by +6.71 hPa at 2025-03-21 17:20; subtract 6.71 hPa from this timestamp onward.
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,Sensor rail spike,exclude,"Isolated temp_c reading of -40.0 diverges sharply from adjacent intervals, peer median -4.1; exclude sentinel fault value."
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,Sensor rail spike,exclude,"Isolated temp_c reading of 85.0 diverges sharply from adjacent intervals, peer median 6.7; exclude sentinel fault value."
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,Frozen sensor flatline,exclude,temp_c remained stuck at exactly 6.5 for 481 consecutive intervals (80.2 hours); exclude flatlined window.
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,Sensor rail spike,exclude,"Isolated temp_c reading of -40.0 diverges sharply from adjacent intervals, peer median 8.2; exclude sentinel fault value."
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,Sensor rail spike,exclude,"Isolated temp_c reading of 85.0 diverges sharply from adjacent intervals, peer median 1.8; exclude sentinel fault value."
+S04,temp_c,2025-03-28 00:00,2025-04-11 23:50,Daytime radiation shield heating bias,exclude,Daytime temperature slope vs. GHI jumped from -0.17 to +4.93 C/(kW/m2) (sunny low-wind residual +4.48 C vs. night -0.44 C); exclude biased daytime highs.
+S04,rain_mm,2025-03-29 00:00,2025-04-02 16:00,Clogged rain funnel missed storm,exclude,Station recorded 0.0 mm from 2025-03-29 00:00 to 2025-04-02 16:00 while 7/7 peers averaged 31.2 mm median; exclude unrecorded storm period.
+S04,rain_mm,2025-04-02 16:10,2025-04-02 16:30,Artificial rain gauge cleanout spike,exclude,Logged 33.4 mm over 3 interval(s) while >=75% of peer stations recorded 0.0 mm within +/-3 hours; exclude.
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,Wrong coordinates in stations.csv,correct,"Replace stations.csv coordinates (39.5700, -104.8957) with median valid GPS fix (39.7540, -104.8957), correcting a 20.5 km error."
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,Saturated out-of-range humidity,exclude,rh_pct stayed in 99.0%–105.0% across 505 intervals (451 exceeding 100% max); exclude sensor fault.
+S06,wind_kmh,2025-03-19 02:10,2025-03-19 02:10,Real regional storm wind gust,keep,Peak gust of 61.3 km/h is corroborated by 5 peer stations exceeding 30 km/h within +/-1 hour during a regional storm.
+S06,all,2025-03-24 10:10,2025-04-11 17:50,Logger clock offset from UTC,correct,"GPS $GPRMC shows logger clock offset by -6h (-360 min) after a backward clock jump at 2025-03-24 10:10 (row 3409); shift timestamps by +6 hours ONLY from the clock jump onward, preserving earlier valid rows."
+S07,wind_kmh,2025-03-26 15:40,2025-04-11 23:50,Wind sensor scaling shift,correct,"Multiply wind_kmh by 3.6 from 2025-03-26 15:40 onward (sensor ratio vs. peers dropped from 1.01 to 0.27, consistent with m/s logged as km/h)."
+S08,all,2025-03-16 14:00,2025-03-18 01:30,Missing data outage,exclude,No logger or GPS records across 214 missing 10-min intervals (35.7 hours); mark outage window as unavailable.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,Duplicate day rows appended,correct,Deduplicate by keeping the first chronological occurrence of each timestamp_utc and dropping the 144 trailing duplicate rows (rows 5834–5977).

@@ -1,11 +1,12 @@
+# Ridgeline Weather Network Quality Checker
+
+Automated, zero-hardcoding quality-control checker for the Ridgeline Schools Weather Network data pack (`stations.csv`, `data/*.csv`, `gps/*.nmea`), using Python 3.10 standard library only.
+
 Gaurish Bangera
 nnm23cs078@nmamit.in
 Video: https://drive.google.com/drive/folders/1rdGrCr5cZkMsZTfHs1QbmAmVTzXtYE84?usp=drive_link
 Run: python3 check_network.py <pack_folder>
 
-# Ridgeline Weather Network Quality Checker
-
-Automated, zero-hardcoding quality-control checker for the Ridgeline Schools Weather Network data pack (`stations.csv`, `data/*.csv`, `gps/*.nmea`), using Python 3.10 standard library only.
 
 ## How to Run
 
